@@ -145,6 +145,24 @@ Esto:
 - Sube automáticamente todos los archivos necesarios
 - Configura el sistema de auto-actualización
 
+### 4. Publicación con GitHub Actions (Windows, Debian y macOS arm64)
+
+El workflow `.github/workflows/build.yml` compila los tres instaladores en runners propios de cada sistema:
+
+| Plataforma | Artefacto |
+|---|---|
+| Windows x64 | `VerentiaIP-Setup.exe`, `RELEASES`, `*.nupkg` |
+| Debian/Ubuntu x64 | `verentia-ip_<versión>_amd64.deb` |
+| macOS Apple Silicon (arm64) | `VerentiaIP-darwin-arm64-<versión>.zip` |
+
+- **Pull requests y ejecución manual** (Actions → Build → Run workflow): ejecutan los tests, compilan y dejan los archivos como artefactos del workflow.
+- **Publicar una versión:** sube la versión en `package.json`, haz commit y empuja la etiqueta correspondiente:
+  ```bash
+  git tag v1.4.0 && git push origin v1.4.0
+  ```
+  El workflow comprueba que la etiqueta coincide con `package.json`, compila las tres plataformas y crea el release de GitHub con todos los archivos.
+- La app de macOS no está firmada ni notarizada: Gatekeeper pedirá confirmación al abrirla, y el auto-actualizador de macOS no funcionará hasta que se firme.
+
 ## 🔄 Sistema de Auto-actualización
 
 La aplicación utiliza `update-electron-app` con el servicio público de Electron:
