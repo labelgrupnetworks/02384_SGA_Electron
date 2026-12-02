@@ -11,6 +11,7 @@ const { createStore } = require("./src/config/store");
 const { resolveLocalIp } = require("./src/network/resolve");
 const { listCandidateInterfaces } = require("./src/network/interfaces");
 const { registerIpRoute } = require("./src/server/ip-route");
+const { registerPrintRoutes } = require("./src/server/print-routes");
 
 // Migración a update-electron-app
 const { updateElectronApp, UpdateSourceType } = require("update-electron-app");
@@ -321,6 +322,7 @@ function setupServer() {
 
     registerLegacyRoutes(expressApp, logger);
     registerScaleRoutes(expressApp, logger, { version: app.getVersion() });
+    registerPrintRoutes(expressApp, logger);
 
     io.on("connection", (socket) => {
         logger.info("Cliente conectado");
